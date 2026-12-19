@@ -1,0 +1,4 @@
+pywebview
+google-genai
+python-dotenv
+requests

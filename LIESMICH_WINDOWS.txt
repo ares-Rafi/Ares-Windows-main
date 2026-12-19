@@ -1,0 +1,58 @@
+ARES fuer Windows
+=================
+
+Voraussetzungen
+---------------
+- Windows 10 oder 11 (64 Bit)
+- Python 3.12 (oder 3.13) von https://www.python.org/downloads/windows/
+  Im Installer unbedingt "Add python.exe to PATH" anhaken.
+- Microsoft "WebView2 Runtime" - bei Windows 11 und den meisten Windows-10-Rechnern
+  schon vorhanden. Falls nicht: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+
+
+Weg A: Einfach installieren (empfohlen zum Ausprobieren)
+--------------------------------------------------------
+1. Den ganzen Ordner (mit ares_app.py, ui, assets, ...) auf den Windows-PC kopieren,
+   z.B. nach C:\Ares. Den Ordner danach nicht mehr verschieben.
+   Die .env-Datei vom Mac mitkopieren (enthaelt GEMINI_API_KEY) - oder das Skript
+   fragt beim Einrichten nach dem Schluessel.
+2. Doppelklick auf  install_windows.bat
+   Das Skript legt die Python-Umgebung an, installiert die Pakete und erzeugt
+   die Verknuepfung "Ares" auf dem Desktop und im Startmenue. Danach startet Ares.
+3. Spaeter: Desktop-Symbol "Ares" oder Windows-Taste -> "Ares".
+   Zum Anheften: Rechtsklick auf das Symbol -> "An Taskleiste anheften".
+
+Zum Testen mit sichtbarer Fehlerausgabe: start_ares.bat
+
+
+Weg B: Eigenstaendige Ares.exe (ohne Python auf dem Zielrechner)
+----------------------------------------------------------------
+Auf einem Windows-PC mit Python: Doppelklick auf  build_windows.bat
+Ergebnis: dist\Ares\Ares.exe  (den ganzen Ordner "Ares" weitergeben/kopieren).
+
+Ohne Windows-PC: Projekt in ein GitHub-Repository hochladen (die .env NICHT -
+sie steht in .gitignore). Unter "Actions" -> "Ares fuer Windows bauen" -> "Run workflow".
+Nach ein paar Minuten gibt es das Ergebnis als Ares-Windows.zip zum Herunterladen.
+
+Die .env mit dem GEMINI_API_KEY gehoert neben Ares.exe oder nach
+%APPDATA%\Ares\.env (dort ueberlebt sie auch ein Neu-Entpacken).
+
+
+Einstellungen (optional, in der .env-Datei)
+-------------------------------------------
+    GEMINI_API_KEY=...
+    ARES_ORT=Schluechtern
+    GEMINI_MODEL=...
+
+
+Wenn etwas nicht klappt
+-----------------------
+- Fehlermeldungen stehen in:  %APPDATA%\Ares\Ares.log
+  (Windows-Taste + R, dann  %APPDATA%\Ares  eingeben.)
+- Fenster bleibt leer oder "Fenster konnte nicht geoeffnet werden":
+  WebView2 Runtime installieren (Link oben).
+- "pip install" schlaegt fehl: Python 3.12 verwenden.
+- Windows SmartScreen warnt bei der selbstgebauten Ares.exe ("Unbekannter Herausgeber"):
+  "Weitere Informationen" -> "Trotzdem ausfuehren". Das ist normal ohne Code-Signatur.
+- Virenscanner meldet die .exe: PyInstaller-Programme loesen manchmal Fehlalarme aus.
+  Weg A (install_windows.bat) ist davon nicht betroffen.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ares</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<template id="ring-tpl">
+<svg class="ring" viewBox="0 0 520 520" aria-hidden="true">
+<circle cx="260" cy="260" r="250" fill="none" stroke="#8B5FE0" stroke-opacity=".35" stroke-width="1"></circle>
+<circle cx="260" cy="260" r="236" fill="none" stroke="#B79BFF" stroke-opacity=".7" stroke-width="10" stroke-dasharray="1.6 10.76"></circle>
+<circle class="hud-ccw" cx="260" cy="260" r="214" fill="none" stroke="#6D3FD1" stroke-width="14" stroke-dasharray="350 98.2"></circle>
+<circle class="hud-cw hud-fast" cx="260" cy="260" r="214" fill="none" stroke="#B79BFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 1344.5"></circle>
+<circle class="hud-cw" cx="260" cy="260" r="190" fill="none" stroke="#B79BFF" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 7"></circle>
+<circle cx="260" cy="260" r="168" fill="none" stroke="#9D6BFF" stroke-width="2"></circle>
+<circle class="hud-ping" cx="260" cy="260" r="150" fill="none" stroke="#B79BFF" stroke-opacity=".25" stroke-width="2"></circle>
+<circle class="hud-ping" cx="260" cy="260" r="150" fill="none" stroke="#B79BFF" stroke-opacity=".25" stroke-width="2" style="animation-delay:-1.2s"></circle>
+<circle cx="260" cy="260" r="150" fill="#0C0717" stroke="#3A2767" stroke-width="1"></circle>
+</svg>
+</template>
+
+<div id="stage">
+
+<header class="top">
+<div class="brand">ARES</div>
+<nav class="nav" aria-label="Ansichten">
+<button type="button" data-view="bereit" aria-label="Bereitschaft" title="Bereitschaft"><svg data-ico="ring" width="22" height="22"></svg></button>
+<button type="button" data-view="chat" aria-label="Gespräch" title="Gespräch"><svg data-ico="wave" width="22" height="22"></svg></button>
+<button type="button" data-view="haus" aria-label="Haus" title="Haus"><svg data-ico="home" width="22" height="22"></svg></button>
+</nav>
+<div class="status">
+<svg id="st-ki" data-ico="spark" width="22" height="22" role="img" aria-label="KI verbunden"></svg>
+<svg id="st-zimmer" class="dim" data-ico="wifi" width="22" height="22" role="img" aria-label="Zimmer nicht verbunden"></svg>
+</div>
+</header>
+
+<!-- Bereitschaft -->
+<section id="v-bereit" class="view active" aria-label="Bereitschaft">
+<div class="col left">
+<div class="tile"><svg data-ico="bulb" width="30" height="30"></svg><div><span class="v" id="b-licht">AUS</span><span class="l">LICHT</span></div></div>
+<div class="tile"><svg data-ico="plug" width="30" height="30"></svg><div><span class="v" id="b-monitor">AUS</span><span class="l">MONITOR</span></div></div>
+<div class="tile"><svg data-ico="therm" width="30" height="30"></svg><div><span class="v">—</span><span class="l">RAUM</span></div></div>
+</div>
+<div class="center">
+<div class="ringbox">
+<div class="glow hud-breathe"></div>
+<div class="mid"><div class="clock" id="uhr">--:--</div><div class="date" id="datum"></div></div>
+</div>
+<div class="greet" id="gruss">Guten Abend, Sir.</div>
+<div class="hint"><svg data-ico="keys" width="16" height="16"></svg><span>LEERTASTE ZUM SCHREIBEN</span></div>
+</div>
+<div class="col right">
+<div class="tile"><svg id="b-wico" data-ico="cloud" width="30" height="30"></svg><div><span class="v" id="b-aussen">—</span><span class="l">DRAUSSEN</span></div></div>
+<div class="tile"><svg data-ico="wind" width="30" height="30"></svg><div><span class="v" id="b-wind">—</span><span class="l">KM/H</span></div></div>
+<div class="tile"><svg data-ico="drop" width="30" height="30"></svg><div><span class="v" id="b-feuchte">—</span><span class="l">FEUCHTE</span></div></div>
+</div>
+</section>
+
+<!-- Gespräch -->
+<section id="v-chat" class="view" aria-label="Gespräch">
+<div class="ringbox">
+<div class="glow hud-breathe"></div>
+<div class="bars" id="bars" aria-hidden="true"></div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="wxcard" id="wxcard">
+<div class="ort" id="c-ort">—</div>
+<div class="row"><svg id="c-ico" data-ico="cloud" width="40" height="40"></svg><span class="t" id="c-temp">—</span></div>
+<div class="mini">
+<span><svg data-ico="therm" width="18" height="18" role="img" aria-label="Gefühlt"></svg><b id="c-gef" style="font-weight:inherit">—</b></span>
+<span><svg data-ico="wind" width="18" height="18" role="img" aria-label="Wind"></svg><b id="c-wind" style="font-weight:inherit">—</b></span>
+</div>
+</div>
+<div class="frage" id="frage"></div>
+<div class="antwort leer" id="antwort" aria-live="polite">Wie darf ich Ihnen zu Diensten sein?</div>
+<form class="eingabe" id="form" autocomplete="off">
+<input id="in" type="text" placeholder="Frage an Ares …" aria-label="Nachricht an Ares">
+<button type="submit" id="senden" aria-label="Senden"><svg data-ico="send" width="24" height="24"></svg></button>
+</form>
+</section>
+
+<!-- Haus -->
+<section id="v-haus" class="view" aria-label="Haus">
+<div class="grid" id="grid">
+<div class="card sens" id="k-raum">
+<span class="tag">RAUM</span>
+<span class="sym"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-opacity=".5" stroke-width="1.5"></circle><circle cx="60" cy="60" r="48" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 6.38"></circle></svg><span class="ic"><svg data-ico="therm" width="44" height="44"></svg></span></span>
+<span class="big">—</span>
+</div>
+<div class="card sens" id="k-aussen">
+<span class="tag">DRAUSSEN</span>
+<span class="sym"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-opacity=".5" stroke-width="1.5"></circle><circle cx="60" cy="60" r="48" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 6.38"></circle></svg><span class="ic"><svg id="h-wico" data-ico="cloud" width="44" height="44"></svg></span></span>
+<span class="big" id="h-aussen">—</span>
+</div>
+</div>
+</section>
+
+<span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

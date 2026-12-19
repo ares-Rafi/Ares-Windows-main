@@ -1,0 +1,37 @@
+name: Ares fuer Windows bauen
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pakete installieren
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Importtest
+        run: python -c "import webview, google.genai, dotenv, requests, ares_app; print('ok')"
+
+      - name: Ares.exe bauen
+        run: python -m PyInstaller ares.spec --noconfirm --clean
+
+      - name: Ergebnis pruefen
+        run: |
+          if (!(Test-Path dist/Ares/Ares.exe)) { throw "Ares.exe fehlt" }
+          Compress-Archive -Path dist/Ares -DestinationPath Ares-Windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ares-Windows
+          path: Ares-Windows.zip
